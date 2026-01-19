@@ -1,0 +1,6 @@
+#!gbuild
+[Subproject]
+r_rscanfd.c
+r_rscanfd.h
+r_canfd_table.c
+r_canfd_table.h
