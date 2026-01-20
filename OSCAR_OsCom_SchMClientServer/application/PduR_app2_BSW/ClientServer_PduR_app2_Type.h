@@ -2,8 +2,8 @@
 //avoid the name clash form different SWCs (see SWS_RTE 5.3.4.10)
 //----------------------------------------------------------------
 //[SWS_Rte_07678]
-#ifndef SYNCCLIENT_SWC1_TYPE_H
-#define SYNCCLIENT_SWC1_TYPE_H
+#ifndef CLIENTSERVER_PDUR_APP2_TYPE_h
+#define CLIENTSERVER_PDUR_APP2_TYPE_h
 #ifdef __cplusplus /* [SWS_Rte_07125] */
 extern "C" {
 #endif /* __cplusplus */
@@ -15,4 +15,4 @@ extern "C" {
 #ifdef __cplusplus /* [SWS_Rte_07126]  */
 } /* extern "C" */
 #endif /* __cplusplus */
-#endif/* SYNCCLIENT_SWC1_TYPE_H */
+#endif/* CLIENTSERVER_PDUR_APP2_TYPE_h */

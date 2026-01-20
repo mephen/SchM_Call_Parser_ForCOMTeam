@@ -16,7 +16,6 @@
 
 #include "Rte.h"
 #include "Rte_Event_Cfg.h"
-#include "Bsw_Event_Cfg.h"
 #include "Rte_Cs_Data_Management.h"
 #include "Share_Function.h"
 
@@ -121,68 +120,20 @@ TASK(T14)
     //Check whether to trigger TimingEvents mapped on core1
     core1_period_counter();
 
-    //error handling for core0
-    internal_error_handling_core1_RTE();
-
     TerminateTask();
 }
 
 #pragma section TASK_T105_SEC
 TASK(T15)
 {
-    //PrintText("hello t15\r\n\0");
+    PrintText("hello t15\r\n\0");
     TerminateTask();
 }
 
 #pragma section TASK_T106_SEC
 TASK(T16)
 {
-    PrintText("hello t16(Background Task)\r\n\0");
-
-    for ( int i = 0 ; i<(sizeof(bsw_event_t16)/sizeof(bsw_event_t16[0])) ; i++ ) {
-        GetLock(&share_function_lock_q,share_function_lock_bit);
-        trigger_event(bsw_event_t16[i]);
-        ReleaseLock(&share_function_lock_q,share_function_lock_bit);
-    }
-
-    TaskStateType get_task_state;
-    int count = 1;
-    while (count) {
-        count = 0;
-        for ( int i = 0 ; i<(sizeof(bsw_event_t16)/sizeof(bsw_event_t16[0])) ; i++ ) {
-            GetLock(&share_function_lock_q,share_function_lock_bit);
-            uint16 ev_triggerred = get_event_counter(bsw_event_t16[i]);
-            uint16 ev_disablemode = get_event_disablemode(bsw_event_t16[i]);
-            uint16 ev_type = get_event_type(bsw_event_t16[i]);
-            ReleaseLock(&share_function_lock_q,share_function_lock_bit);
-
-            while (ev_triggerred != 0) {
-                if (ev_disablemode == 0) {
-                    GetLock(&share_function_lock_q,share_function_lock_bit);
-                    set_entity_execute(bsw_event_t16[i]);
-                    ReleaseLock(&share_function_lock_q,share_function_lock_bit);
-
-                    switch(ev_type) {
-                        case BswBackgroundEvent:
-                            bsw_event_t16[i]->Entity_FuncPtr();
-                            break;
-                        default:
-                            bsw_event_t16[i]->Entity_FuncPtr();
-                            break;
-                    }
-
-                    GetLock(&share_function_lock_q,share_function_lock_bit);
-                    clear_entity_execute(bsw_event_t16[i]);
-                    ReleaseLock(&share_function_lock_q,share_function_lock_bit);
-                }
-                GetLock(&share_function_lock_q,share_function_lock_bit);
-                release_event(bsw_event_t16[i]);
-                ev_triggerred = get_event_counter(bsw_event_t16[i]);
-                ReleaseLock(&share_function_lock_q,share_function_lock_bit);
-                count++;
-            }
-        };
-    };
+    PrintText("hello T16\r\n\0");
 
     TerminateTask();
 }

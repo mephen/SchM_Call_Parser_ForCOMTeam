@@ -27,10 +27,9 @@
 #include "lock.h"
 
 #include "Rte_Event_Cfg.h"
-#include "Bsw_Event_Cfg.h"
+#include "Swc.h"
 #include "Rte_Cs_Data_Management.h"
 #include "Share_Function.h"
-#include "Unit_Tests_Function.h"
 
 extern int PrintText(char *TextArray);
 extern int PrintText_R35(char *TextArray);
@@ -40,6 +39,8 @@ extern int PrintText_R35(char *TextArray);
 
 static uint8 lock = 0;
 static uint8 lock_bit = 1;
+static int test_flag = 0;
+extern int test_flag_app2 = 0;
 
 /************* OSAPP_A01 *****************/
 #pragma section OSAPP_A03_SEC
@@ -128,7 +129,7 @@ void ErrorHook_OSAPP_app_lion(StatusType Error)
 
 void TRUSTED_TF_AIMER( TrustedFunctionIndexType id, TrustedFunctionParameterRefType para)
 {
-    Server_1();
+    PrintText("TF AIMER\r\n\0");
 }
 void TRUSTED_TF_IKURA( TrustedFunctionIndexType id, TrustedFunctionParameterRefType para)
 {
@@ -175,95 +176,33 @@ uint16 testforvil = 5;
 uint32 temp1 = 10;
 TASK(T01)
 {
-    // ActivateTask(T04); //Activate RTE Task T04 to check if the partition had terminated
     for(int i = 0; i <10000; i++){//inter-arival protection
         ;
     }
     PrintText("hello t1\r\n\0");
-    
-#if lifecycle
-    UnitTest_Lifecycle();
-#endif
-#if applicationDataType_case1
-    UintTest_ApplicationDataType_case1();
-#endif
-#if applicationDataType_case2
-    UintTest_ApplicationDataType_case2();
-#endif
-#if error_handling_case1
-    UnitTest_Error_Handling_case1();
-#endif
-#if prm_Interface
-    UnitTest_Prm_Interface();
-#endif
-#if clientServer_Interface_case1
-    UnitTest_ClientServer_Interface_case1();
-#endif
-#if clientServer_Interface_case2
-    UnitTest_ClientServer_Interface_case2();
-#endif
-#if clientServer_Interface_case3
-    UnitTest_ClientServer_Interface_case3();
-#endif
-#if clientServer_Interface_case4
-    UnitTest_ClientServer_Interface_case4();
-#endif
-#if clientServer_Interface_case5
-    UnitTest_ClientServer_Interface_case5();
-#endif
-#if clientServer_Interface_case6
-    UnitTest_ClientServer_Interface_case6();
-#endif
-#if SchM_modeSwitch
-    UnitTest_SchM_ModeSwitch();
-#endif
-#if RTE_modeSwitch
-    UnitTest_RTE_ModeSwitch();
-#endif
-#if trigger_Interface_case1
-    UnitTest_Trigger_Interface_case1() ;
-#endif
-#if trigger_Interface_case2
-    UnitTest_Trigger_Interface_case2() ;
-#endif
-#if senderReceiver_Interface_case1
-    UnitTest_SenderReceiver_Interface_case1() ;
-#endif
-#if senderReceiver_Interface_case2
-    UnitTest_SenderReceiver_Interface_case2() ;
-#endif
-#if senderReceiver_Interface_case3
-    UnitTest_SenderReceiver_Interface_case3() ;
-#endif
-#if senderReceiver_Interface_case4
-    UnitTest_SenderReceiver_Interface_case4() ;
-#endif
-#if senderReceiver_Interface_case5
-    UnitTest_SenderReceiver_Interface_case5() ;
-#endif
-#if senderReceiver_Interface_case6
-    UnitTest_SenderReceiver_Interface_case6() ;
-#endif
-#if internalCommunication_Interface_case1
-    UnitTest_InternalCommunication_Interface_case1() ;
-#endif
-#if internalCommunication_Interface_case2
-    UnitTest_InternalCommunication_Interface_case2() ;
-#endif
+
+    //test
+    if(test_flag == 0){
+        // trigger_rteevent(rte_event_t01[InitEvent_PduR_app1_t01]);
+        Impl_uint16 response;
+        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app2(22, 3, &response);
+        if(response == 66)
+            PrintText("response = 66\r\n\0");
+    }
 
     //check task event arrays
-    internal_OsTaskBody_BswEventArray_Check(bsw_event_t01, sizeof(bsw_event_t01)/sizeof(bsw_event_t01[0]));
     internal_OsTaskBody_RteEventArray_Check(rte_event_t01, sizeof(rte_event_t01)/sizeof(rte_event_t01[0]));
 
-#if SchM_modeSwitch
-    UnitTest_SchM_ModeSwitch_CheckMode();
-#endif
-#if RTE_modeSwitch
-    UnitTest_RTE_ModeSwitch_CheckMode();
-#endif
-#if error_handling_case1
-    UnitTest_Error_Handling_case1_CheckMode();
-#endif
+    //test
+    if(test_flag == 0){
+        test_flag = 1;
+        test_flag_app2 = 1;
+        TaskStateType get_task_state;
+        GetTaskState(T12, &get_task_state);
+        if (get_task_state == SUSPENDED) {
+            ActivateTask(T12);
+        }
+    }
 
     TerminateTask();
 }
@@ -278,10 +217,6 @@ TASK(T02)
     }
     PrintText("hello t2\r\n\0");
 
-    //check task event arrays
-    internal_OsTaskBody_BswEventArray_Check(bsw_event_t02, sizeof(bsw_event_t02)/sizeof(bsw_event_t02[0]));
-    internal_OsTaskBody_RteEventArray_Check(rte_event_t02, sizeof(rte_event_t02)/sizeof(rte_event_t02[0]));
-
     TerminateTask();
 }
 
@@ -292,27 +227,7 @@ TASK(T03)
         ;
     }
     
-    ApplicationStateType app1_state;
-    GetApplicationState(app_lion, &app1_state);
-    if(app1_state == APPLICATION_RESTARTING){
-        //Already reset initial value through ReInitOSAppRomToRamMemArea, but data in USER_SHARED_SEC will be retained
-        ActivateTask(T04); //Activate RTE Task T04 to check if the partition had terminated
-        
-#if error_handling_case2
-    UnitTest_Error_Handling_case2_CheckIgnoration();
-#endif
-
-        PrintText("hello t3 (as A01 restart task)\r\n\0");
-        Rte_RestartPartition_A01();
-        AllowAccess(); // Allow access to the partition
-    }else if(app1_state == APPLICATION_ACCESSIBLE){
-        PrintText("hello t3 (as normal task)\r\n\0");
-        //check task event arrays
-        internal_OsTaskBody_BswEventArray_Check(bsw_event_t03, sizeof(bsw_event_t03)/sizeof(bsw_event_t03[0]));
-        internal_OsTaskBody_RteEventArray_Check(rte_event_t03, sizeof(rte_event_t03)/sizeof(rte_event_t03[0]));
-    }else if(app1_state == APPLICATION_TERMINATED){
-        ;// PrintText("(as terminated task)\r\n\0");
-    }
+    PrintText("hello t3\r\n\0");
 
     TerminateTask();
 }

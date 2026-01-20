@@ -112,18 +112,22 @@
     //to do
 
 //event array of different task
-extern Event* rte_event_t01[1];
-extern Event* rte_event_t11[1];
+extern Event* rte_event_t01[2];
+extern Event* rte_event_t12[2];
 
 //Use macro instead of index to access rte_event array
 //(when parsing arxml) according to the runnables that are mapped to task x, find the RTEEvents that task x can use
 //task T01
-extern Event InitEvent_6;
-#define InitEvent_6_t01 0
+extern Event InitEvent_PduR_app1;
+extern Event OperationInvokedEvent_PduR_app1;
+#define InitEvent_PduR_app1_t01 0
+#define OperationInvokedEvent_PduR_app1_t01 1
 
 //task T11
-extern Event OperationInvokedEvent_6;
-#define OperationInvokedEvent_6_t11 0
+extern Event OperationInvokedEvent_PduR_app2;
+extern Event InitEvent_PduR_app2;
+#define OperationInvokedEvent_PduR_app2_t12 0
+#define InitEvent_PduR_app2_t12 1
 
 extern Event** core0_rte_event_arr[1];
 extern Event** core1_rte_event_arr[1];

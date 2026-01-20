@@ -3,7 +3,18 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/**"
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/application",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device/renesas_modules",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device/renesas_modules/modules",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device/renesas_modules/peripherals",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/kernel",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Os_Configure/inc",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/RTE",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Module",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Module/BSW",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Module/MCAL",
+                "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -14,7 +25,24 @@
             "compilerPath": "cl.exe",
             "cStandard": "c17",
             "cppStandard": "c++17",
-            "intelliSenseMode": "windows-msvc-x64"
+            "intelliSenseMode": "windows-msvc-x64",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/application",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device/renesas_modules",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device/renesas_modules/modules",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/device/renesas_modules/peripherals",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/kernel",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Os_Configure/inc",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/RTE",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Module",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Module/BSW",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/Module/MCAL",
+                    "${workspaceFolder}/OSCAR_OsCom_SchMClientServer/**"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
         }
     ],
     "version": 4

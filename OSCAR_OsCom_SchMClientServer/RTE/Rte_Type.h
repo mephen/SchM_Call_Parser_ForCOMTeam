@@ -199,6 +199,7 @@ typedef union{
 #define Rte_Server_Add 0x00000001
 #define Rte_Server_Sub 0x00000002
 #define Rte_PduRFuncA_app2 0x00000003
+#define Rte_PduRFuncA_app1 0x00000004
 
 /*TaskType: 
 //core0

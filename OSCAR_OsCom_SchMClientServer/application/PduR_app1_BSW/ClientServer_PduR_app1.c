@@ -1,7 +1,7 @@
 //VFB interface(api) & Runnable Implementation
 //----------------------------------------------------------------
-#define RTE_CLIENT_RUNNABLE_6_C
-#include "SyncClient_PduR_app1.h"
+#define CLIENTSERVER_PDUR_APP1_C
+#include "ClientServer_PduR_app1.h"
 #include "Share_Function.h"
 #include "ringbuffer.h"
 #include "Transformer_stub.h"
@@ -17,7 +17,7 @@
 // #pragma section OSAPP_A01_SEC
 #pragma section USER_SHARED_SEC
 //SWS_Rte_02528
-//buffer neede for client runnable
+//buffer needed for client runnable
 ResponseInfoType response_buffer_PduR_app1[20];
 RingBuffer RB_GetResponse_PduR_app1 = { //for sync rte_call
     response_buffer_PduR_app1,
@@ -49,7 +49,7 @@ int request_number_PduR_app1 = 0; //(SWS_Rte_02658)record the service request of
 
 Std_ReturnType SchM_Call_PduRFuncA_app2(Impl_uint16 para_1, Impl_uint16 para_2, Impl_uint16* response){
     if(app2_terminated_flag == 1){
-        PrintText("RTE_RUNNABLE_PduR_app1: app2 is terminated, ignore the communication.\r\n\0");
+        PrintText("BSW_Entity_PduR_app1: app2 is terminated, ignore the communication.\r\n\0");
         return RTE_E_PARTITION_TERMINATED;
     }
     if(request_number_PduR_app1 == 0){//one client can only has one request at a time.
@@ -104,14 +104,13 @@ Std_ReturnType SchM_Call_PduRFuncA_app2(Impl_uint16 para_1, Impl_uint16 para_2, 
         
         //trigger coreesponding OperationInvokedEvent
         GetLock(&share_function_lock_q,share_function_lock_bit);
-        // rte_event_t11[OperationInvokedEvent_6_t11]->rteevent++;
-        trigger_rteevent(rte_event_t11[OperationInvokedEvent_6_t11]);
+        trigger_rteevent(rte_event_t12[OperationInvokedEvent_PduR_app2_t12]);
         ReleaseLock(&share_function_lock_q,share_function_lock_bit);
         
         TaskStateType get_task_state;
-        GetTaskState(T11, &get_task_state);
+        GetTaskState(T12, &get_task_state);
         if (get_task_state == SUSPENDED) {
-            ActivateTask(T11);
+            ActivateTask(T12);
         }
 
         if(rte_error == RTE_E_OK){
@@ -128,7 +127,7 @@ Std_ReturnType SchM_Call_PduRFuncA_app2(Impl_uint16 para_1, Impl_uint16 para_2, 
                 //get server response
                 ResponseInfoType server_response;
                 if(rte_error == RTE_E_OK){
-                    server_response = ioc_client_side(rte_event_t01[InitEvent_6_t01]);//check error, call transformer, dequeue internal buffer
+                    server_response = ioc_client_side(rte_event_t01[InitEvent_PduR_app1_t01]);//check error, call transformer, dequeue internal buffer
                     rte_error = server_response.bsw_error; //check if bsw module error occur.
                 }
     
@@ -155,16 +154,63 @@ Std_ReturnType SchM_Call_PduRFuncA_app2(Impl_uint16 para_1, Impl_uint16 para_2, 
     }
 }
 
+//buffer needed for server runnable
+RequestInfoType request_buffer_PduR_app1[20];
+RingBuffer RB_request_PduR_app1 = {
+    request_buffer_PduR_app1,
+    0,
+    0,
+    20,
+    0
+};
+ClientOptParaType ReturnResponse_buffer_PduR_app1[20];
+RingBuffer RB_ReturnResponse_PduR_app1 = {
+    ReturnResponse_buffer_PduR_app1,
+    0,
+    0,
+    20,
+    0
+};
+RequestInfoType request_info_PduR_app1;
+void Rte_Invoke_PduR_app1Service(uint8 serviceID){
+    Rte_Cs_TransactionHandleType transaction_handle_stub;
+    switch (serviceID){
+        case Rte_PduRFuncA_app1:
+            //Impl_uint16 server_response = PduRFuncA_app1(request_info_PduR_app1.para_arr[0].para_uint16, request_info_PduR_app1.para_arr[1].para_uint16);
+            Impl_uint16 server_response = (request_info_PduR_app1.para_arr[0].para_uint16) * (request_info_PduR_app1.para_arr[1].para_uint16);
+            ClientOptParaType response = {
+                .para_uint16 = server_response
+            };
+            RTE_Enqueue(&RB_ReturnResponse_PduR_app1, &response, sizeof(ClientOptParaType));
+            break;
+        default:
+            PrintText("BSW_Entity_PduR_app1: Unknown serviceID\r\n\0");
+            break;
+    }
+    return;
+}
+
+
 //#pragma section TASK_T001_SEC
-void RTE_RUNNABLE_PduR_app1(){
+void BSW_Entity_PduR_app1(){
     //for developer to design the implementation
-    PrintText("RTE_RUNNABLE_PduR_app1\r\n\0");
-    Impl_uint16 data_1 = 22U;
-    Impl_uint16 data_2 = 3U;
-    Impl_uint16 response;
-    Std_ReturnType rte_error = SchM_Call_PduRFuncA_app2(data_1, data_2, &response);
-    // if(response == 66)
-    //     PrintText("response = 66\r\n\0");
+    //as client
+    if(get_rteevent_counter(rte_event_t01[InitEvent_PduR_app1_t01])){
+        PrintText("Client: BSW_Entity_PduR_app1\r\n\0");
+        Impl_uint16 data_1 = 22U;
+        Impl_uint16 data_2 = 3U;
+        Impl_uint16 response;
+        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app2(data_1, data_2, &response);
+        if(response == 66){
+            PrintText("response = 66\r\n\0");
+        }
+    }
+
+    //as server
+    if(get_rteevent_counter(rte_event_t01[OperationInvokedEvent_PduR_app1_t01])){
+        PrintText("Server: BSW_Entity_PduR_app1\r\n\0");
+        Rte_Invoke_PduR_app1Service(request_info_PduR_app1.serviceID); //Optimized function for different service(handle pre-process and post-process of server request)
+    }
 
     return;
     /*One client can only has one request at a time. 

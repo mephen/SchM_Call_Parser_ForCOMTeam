@@ -28,10 +28,8 @@
 
 #include "Rte.h"
 #include "Rte_Event_Cfg.h"
-#include "Bsw_Event_Cfg.h"
 #include "Rte_Cs_Data_Management.h"
 #include "Share_Function.h"
-#include "Unit_Tests_Function.h"
 
 extern int PrintText(char *TextArray);
 extern int PrintText_R35(char *TextArray);
@@ -141,55 +139,13 @@ TASK(T04)
     //Check whether to trigger TimingEvents mapped on core0
     core0_period_counter();
 
-    //error handling for core0
-    internal_error_handling_core0_RTE();
-
     TerminateTask();
 }
 
 #pragma section TASK_T005_SEC
 TASK(T05)
 {   
-    PrintText("hello RTE alarm task (T05)\r\n\0");
-
-    int len = sizeof(RB_timeout_core0) / sizeof(RB_timeout_core0[0]);
-
-    for (int i = 0; i < len; i++) {
-        if (!IsEmpty(RB_timeout_core0[i])) {
-            Rte_TimeoutInfoType timeout_info;
-            RTE_PeekTop(RB_timeout_core0[i], &timeout_info, sizeof(Rte_TimeoutInfoType));
-
-            TickType counter_maxAllowedValue = 0;
-            TickType endTick;
-            switch (timeout_info.counter) {
-                case counter3:
-                    counter_maxAllowedValue = 1000;
-                    GetCounterValue(counter3, &endTick);
-                    break;
-                default:
-                    PrintText("Unknown counter\r\n\0");
-                    break;
-            }
-
-            int timeout = 0;
-            if (endTick >= timeout_info.startTick) {
-                if ((endTick - timeout_info.startTick) >= timeout_info.timeout_duration) {
-                    timeout = 1;
-                }
-            } else {
-                if ((counter_maxAllowedValue - timeout_info.startTick + endTick + 1) > timeout_info.timeout_duration) {
-                    timeout = 1;
-                }
-            }
-
-            if (timeout == 1) { //timeout occurred
-                RTE_Dequeue(RB_timeout_core0[i], &timeout_info, sizeof(Rte_TimeoutInfoType));
-                timeout_info.timeout_error = RTE_E_TIMEOUT;
-                RTE_Enqueue(RB_timeout_core0[i], &timeout_info, sizeof(Rte_TimeoutInfoType));
-                SetEvent(timeout_info.taskID, timeout_info.osEvent); //unblock blocked task
-            }
-        }
-    }
+    PrintText("hello T05\r\n\0");
 
     TerminateTask();
 }
@@ -200,20 +156,7 @@ TASK(T06)
     for(int i = 0; i <10000; i++){//inter-arival protection
         ;
     }
-    
-    ApplicationStateType app3_state;
-    GetApplicationState(app3, &app3_state);
-    if(app3_state == APPLICATION_RESTARTING){
-        //Already reset initial value through ReInitOSAppRomToRamMemArea, but data in USER_SHARED_SEC will be retained
-        AllowAccess(); // Allow access to the partition. Otherwise, T04 cannot be activated.
-        ActivateTask(T04); //Activate RTE Task T04 to check if the partition had terminated
-        PrintText("hello t6 (as RTE partition(A03) restart task)\r\n\0");
-        Rte_RestartPartition_A03();
-    }else if(app3_state == APPLICATION_ACCESSIBLE){
-        ;// PrintText("hello t6 (as RTE partition(A03) normal task)\r\n\0");
-    }else if(app3_state == APPLICATION_TERMINATED){
-        ;// PrintText("(as terminated task)\r\n\0");
-    }
+    PrintText("hello T06\r\n\0");
 
     TerminateTask();
 }

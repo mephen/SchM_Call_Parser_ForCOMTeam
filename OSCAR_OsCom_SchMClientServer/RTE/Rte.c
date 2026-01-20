@@ -51,17 +51,17 @@ SchM_ConfigType scheduler;
 
 //info. of Bsw initialMode
 ModeEventInfo schm_initialMode_disable_mode = {
-    .event_ptr = {&bsw_event_t03[BswModeSwitchEvent_EV_11_T03], NULL},
+    .event_ptr = {NULL},
     .func_ptr = {NULL},
     .task = {NULL},
-    .num = 1
+    .num = 0
 };
 
 ModeEventInfo schm_initialMode_on_entry = {
-    .event_ptr = {&bsw_event_t02[BswModeSwitchEvent_EV_bsw_Mode1_Entry_T02], NULL},
+    .event_ptr = {NULL},
     .func_ptr = {NULL},
     .task = {T02, NULL},
-    .num = 1
+    .num = 0
 };
 
 Rte_InitState = RTE_STATE_UNINIT;
@@ -83,7 +83,7 @@ void SchM_Init(const SchM_ConfigType* ConfigPtr) {
     internal_set_event_RTE(&schm_initialMode_on_entry);
     internal_invoke_entity_RTE(&schm_initialMode_on_entry);
 
-    schm_mode_group_set_status[GEARBOX_MDGROUP_STATUS]->currentmode = RTE_MODE_Gearbox_MDGroup_P;
+    // schm_mode_group_set_status[GEARBOX_MDGROUP_STATUS]->currentmode = RTE_MODE_Gearbox_MDGroup_P;
 
     // GetTaskState(T16, &get_task_state);
     // if (get_task_state == SUSPENDED) {
@@ -114,36 +114,36 @@ void SchM_GetVersionInfo(Std_VersionInfoType *versioninfo) {
 
 //info. of RTE initialMode
 ModeEventInfo RTE_initialMode_disable_mode = {
-    .event_ptr = {&rte_event_t03[SwcModeSwitchEvent_EV_1_t03], NULL},
+    .event_ptr = {NULL},
     .func_ptr = {NULL},
     .task = {NULL},
-    .num = 1
+    .num = 0
 };
 ModeEventInfo RTE_initialMode_on_entry_runnables = {
-    .event_ptr = {&rte_event_t02[SwcModeSwitchEvent_EV_Mode0_Entry_t02], NULL},
+    .event_ptr = {NULL},
     .func_ptr = {NULL},
     .task = {T02, NULL},
-    .num = 1
+    .num = 0
 };
 
 //[Rte_06766]:
 //About Rte_Start(). If specific modeSwitchEvents(on-entry & init mode) aren't mapped to init containers, Rte_Start() shall trigger those specific modeSwitchEvents
 //Similarly, if initEvents aren't mapped to init containers, Rte_Start shall trigger those initEvents
 ModeEventInfo RTE_event_triggered_by_RteStart = {
-    .event_ptr = {&rte_event_t03[SwcModeSwitchEvent_EV_0_t03], NULL},
+    .event_ptr = {NULL},
     .func_ptr = {NULL},
     .task = {T03, NULL},
-    .num = 1
+    .num = 0
 };
 
 //[Rte_06767, Rte_06751]:
 //Rte_Init(): trigger events contained in init containers
 //[Rte_CONSTR_09063] init Containers: contain initEvents & specific modeSwitchEvents(on-entry & init mode)
 ModeEventInfo RTE_RteInitializationRunnableBatch = {
-    .event_ptr = {&rte_event_t01[LifeCycleInitEvent_1_t01], &rte_event_t01[LifeCycleInitEvent_2_t01], NULL},
+    .event_ptr = {NULL},
     .func_ptr = {NULL},
     .task = {T01, NULL},
-    .num = 2
+    .num = 0
 };
 
 Std_ReturnType Rte_Start(void){
@@ -290,11 +290,6 @@ Std_ReturnType Rte_RestartPartition_A01(){ //user partition
     Std_ReturnType ret = RTE_E_OK;
     //Reset task event arrays in the partition 
     internal_clean_eventArray_RTE(rte_event_t01, sizeof(rte_event_t01)/sizeof(rte_event_t01[0]));
-    internal_clean_eventArray_RTE(rte_event_t02, sizeof(rte_event_t02)/sizeof(rte_event_t02[0]));
-    internal_clean_eventArray_RTE(rte_event_t03, sizeof(rte_event_t03)/sizeof(rte_event_t03[0]));
-    internal_clean_eventArray_RTE(bsw_event_t01, sizeof(bsw_event_t01)/sizeof(bsw_event_t01[0]));
-    internal_clean_eventArray_RTE(bsw_event_t02, sizeof(bsw_event_t02)/sizeof(bsw_event_t02[0]));
-    internal_clean_eventArray_RTE(bsw_event_t03, sizeof(bsw_event_t03)/sizeof(bsw_event_t03[0]));
     //Trigger InitEvents in the partition, and activate corresponding tasks
     internal_ReInit_RteInitializationRunnableBatch_RTE();
     //Allocate alarms to activate user tasks periodically (if configured).

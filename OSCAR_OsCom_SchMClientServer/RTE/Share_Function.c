@@ -671,7 +671,7 @@ void internal_OsTaskBody_RteEventArray_Check(Event** ev_arr, int len){
                                 #endif
 
                                 if(need_to_sync_buffer){
-                                    PostProcess_SR(ev_arr, ev_index);
+                                    // PostProcess_SR(ev_arr, ev_index);
                                     #if senderReceiver_Interface_case5
                                     if (globalBuffer[GBUF_AC_TEMP_SET] == 19){
                                         sr_case5_final_check = 0;
@@ -685,7 +685,7 @@ void internal_OsTaskBody_RteEventArray_Check(Event** ev_arr, int len){
                                     #endif
                                 }
                                 if (need_to_sync_variable){
-                                    PostProcess_IC(ev_arr, ev_index) ;
+                                    // PostProcess_IC(ev_arr, ev_index) ;
                                 }
                                 #if task_body_dMsg
                                 PrintText(">>> End post-processing\r\n\0") ;
@@ -699,7 +699,7 @@ void internal_OsTaskBody_RteEventArray_Check(Event** ev_arr, int len){
                             #if task_body_dMsg
                             PrintText(">>> Start post-processing\r\n\0") ;
                             #endif 
-                            PostProcess_Trigger(ev_arr, ev_index, Idx, all_entity_terminated) ;
+                            // PostProcess_Trigger(ev_arr, ev_index, Idx, all_entity_terminated) ;
                             #if task_body_dMsg
                             PrintText(">>> End post-processing\r\n\0") ;
                             #endif
@@ -716,7 +716,7 @@ void internal_OsTaskBody_RteEventArray_Check(Event** ev_arr, int len){
                                 if (need_to_sync_buffer){
                                 }
                                 if(need_to_sync_variable){
-                                    PreProcess_IC(ev_arr, ev_index) ;
+                                    // PreProcess_IC(ev_arr, ev_index) ;
                                 }
                                 #if task_body_dMsg
                                 PrintText(">>> End pre-processing\r\n\0") ;
@@ -747,7 +747,7 @@ void internal_OsTaskBody_RteEventArray_Check(Event** ev_arr, int len){
                             #if task_body_dMsg
                             PrintText(">>> Start post-processing\r\n\0") ;
                             #endif
-                            PostProcess_Trigger(ev_arr, ev_index, Idx, all_entity_terminated) ;
+                            // PostProcess_Trigger(ev_arr, ev_index, Idx, all_entity_terminated) ;
                             #if  task_body_dMsg
                             PrintText(">>> End post-processing\r\n\0") ;
                             #endif
@@ -763,7 +763,7 @@ void internal_OsTaskBody_RteEventArray_Check(Event** ev_arr, int len){
                                 PrintText(">>> Start pre-processing\r\n\0") ;
                                 #endif
                                 if(need_to_sync_buffer){
-                                    Preprocess_SR(ev_arr, ev_index) ;
+                                    // Preprocess_SR(ev_arr, ev_index) ;
                                 }
                                 #if task_body_dMsg
                                 PrintText(">>> End pre-processing\r\n\0") ;

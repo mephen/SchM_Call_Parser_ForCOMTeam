@@ -20,7 +20,6 @@
 
 #include "Rte_Type.h"
 #include "Rte_Event_Cfg.h"
-#include "Bsw_Event_Cfg.h"
 #include "Rte_Cs_Data_Management.h"
 #include "Share_Function.h"
 
@@ -32,6 +31,7 @@ extern int PrintText_R35(char *TextArray);
 
 static uint8 lock = 0;
 static uint8 lock_bit = 1;
+extern int test_flag_app2;
 
 /************* OSAPP_A02 *****************/
 #pragma section OSAPP_A02_SEC
@@ -151,17 +151,27 @@ TASK(T11)//ioc server side: receive request, handle request, send back response
     }
     PrintText("hello T11\r\n\0");
 
-    //check task event arrays
-    internal_OsTaskBody_RteEventArray_Check(rte_event_t11, sizeof(rte_event_t11)/sizeof(rte_event_t11[0]));
-    internal_OsTaskBody_BswEventArray_Check(bsw_event_t11, sizeof(bsw_event_t11)/sizeof(bsw_event_t11[0]));
-
     TerminateTask();
 }
 
 #pragma section TASK_T102_SEC
 TASK(T12)
 {
-    PrintText("T12\r\n\0");
+    PrintText("hello T12\r\n\0");
+
+    //check task event arrays
+    internal_OsTaskBody_RteEventArray_Check(rte_event_t12, sizeof(rte_event_t12)/sizeof(rte_event_t12[0]));
+    
+    //test
+    if(test_flag_app2 == 1){
+        // trigger_rteevent(rte_event_t12[InitEvent_PduR_app2_t12]);
+        Impl_uint16 response;
+        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app1(2, 55, &response);
+        if(response == 110){
+            PrintText("response = 110\r\n\0");
+        }
+    }
+
     TerminateTask();
 }
 
@@ -172,9 +182,5 @@ TASK(T13)
         ;
     }
     PrintText("hello T13\r\n\0");
-
-    //check task event arrays
-    internal_OsTaskBody_BswEventArray_Check(bsw_event_t13, sizeof(bsw_event_t13)/sizeof(bsw_event_t13[0]));
-
     TerminateTask();
 }

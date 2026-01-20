@@ -2,8 +2,8 @@
 //avoid the name clash form different SWCs (see SWS_RTE 5.3.4.10)
 //----------------------------------------------------------------
 //[SWS_Rte_07678]
-#ifndef RTE_SERVER_RUNNABLE_TYPE_h
-#define RTE_SERVER_RUNNABLE_TYPE_h
+#ifndef CLLIENTSERVER_PDUR_APP1_TYPE_H
+#define CLLIENTSERVER_PDUR_APP1_TYPE_H
 #ifdef __cplusplus /* [SWS_Rte_07125] */
 extern "C" {
 #endif /* __cplusplus */
@@ -15,4 +15,4 @@ extern "C" {
 #ifdef __cplusplus /* [SWS_Rte_07126]  */
 } /* extern "C" */
 #endif /* __cplusplus */
-#endif/* RTE_SERVER_RUNNABLE_TYPE_h */
+#endif/* CLLIENTSERVER_PDUR_APP1_TYPE_H */
