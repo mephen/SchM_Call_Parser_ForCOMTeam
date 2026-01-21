@@ -162,11 +162,13 @@ TASK(T12)
     //check task event arrays
     internal_OsTaskBody_RteEventArray_Check(rte_event_t12, sizeof(rte_event_t12)/sizeof(rte_event_t12[0]));
     
-    //test
+    //test: 2 way
+    //1. Invoke Client runnable to invoke SchM_Call_PduRFuncA_app1()
+    //2. Directly invoke SchM_Call_PduRFuncA_app1() in the task body
     if(test_flag_app2 == 1){
-        // trigger_rteevent(rte_event_t12[InitEvent_PduR_app2_t12]);
+        // trigger_rteevent(rte_event_t12[InitEvent_PduR_app2_t12]); //way 1
         Impl_uint16 response;
-        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app1(2, 55, &response);
+        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app1(2, 55, &response); //way 2
         if(response == 110){
             PrintText("response = 110\r\n\0");
         }

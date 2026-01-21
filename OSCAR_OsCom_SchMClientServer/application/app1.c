@@ -181,11 +181,13 @@ TASK(T01)
     }
     PrintText("hello t1\r\n\0");
 
-    //test
+    //test: 2 way
+    //1. Invoke Client runnable to invoke SchM_Call_PduRFuncA_app2()
+    //2. Directly invoke SchM_Call_PduRFuncA_app2() in the task body
     if(test_flag == 0){
-        // trigger_rteevent(rte_event_t01[InitEvent_PduR_app1_t01]);
+        // trigger_rteevent(rte_event_t01[InitEvent_PduR_app1_t01]); //way 1
         Impl_uint16 response;
-        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app2(22, 3, &response);
+        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app2(22, 3, &response); //way 2
         if(response == 66)
             PrintText("response = 66\r\n\0");
     }
