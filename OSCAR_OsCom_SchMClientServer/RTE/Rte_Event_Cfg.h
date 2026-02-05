@@ -1,6 +1,7 @@
 #ifndef RTE_EVENT_CFG_H
 #define RTE_EVENT_CFG_H
 #include "Rte_Type.h"
+#include "Swc.h"
 
 //RteEvent common status
 #define get_rteevent_counter(event) event->status_uint16 & 0x0F
@@ -113,6 +114,8 @@
 
 //event array of different task
 extern Event* rte_event_t01[2];
+extern Event* rte_event_t02[1];//test
+// extern Event* rte_event_t02[10];
 extern Event* rte_event_t12[2];
 
 //Use macro instead of index to access rte_event array
@@ -123,7 +126,31 @@ extern Event OperationInvokedEvent_PduR_app1;
 #define InitEvent_PduR_app1_t01 0
 #define OperationInvokedEvent_PduR_app1_t01 1
 
-//task T11
+//task T02
+// extern Event TimingEvent_1;
+// extern Event TimingEvent_2;
+// extern Event TimingEvent_3;
+// extern Event TimingEvent_4;
+// extern Event TimingEvent_5;
+// extern Event TimingEvent_6;
+// extern Event TimingEvent_7;
+// extern Event TimingEvent_8;
+// extern Event TimingEvent_9;
+// extern Event TimingEvent_10;
+// #define TimingEvent_1_t02 0
+// #define TimingEvent_2_t02 1
+// #define TimingEvent_3_t02 2
+// #define TimingEvent_4_t02 3
+// #define TimingEvent_5_t02 4
+// #define TimingEvent_6_t02 5
+// #define TimingEvent_7_t02 6
+// #define TimingEvent_8_t02 7
+// #define TimingEvent_9_t02 8
+// #define TimingEvent_10_t02 9
+extern Event TimingEvent_test; //test
+#define TimingEvent_test_t02 0 //test
+
+//task T12
 extern Event OperationInvokedEvent_PduR_app2;
 extern Event InitEvent_PduR_app2;
 #define OperationInvokedEvent_PduR_app2_t12 0

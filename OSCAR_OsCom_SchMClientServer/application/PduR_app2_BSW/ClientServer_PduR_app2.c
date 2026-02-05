@@ -13,7 +13,8 @@
 #include "task.h"
 
 // #pragma section OSAPP_A02_SEC
-//buffer needed for server runnable
+/*-------------------------------------------------------------------------------- */
+/*------------------------- server runnable related code -------------------------*/
 #pragma section USER_SHARED_SEC
 RequestInfoType request_buffer_PduR_app2[20];
 RingBuffer RB_request_PduR_app2 = {
@@ -32,12 +33,15 @@ RingBuffer RB_ReturnResponse_PduR_app2 = {
     0
 };
 RequestInfoType request_info_PduR_app2;
+
 void Rte_Invoke_PduR_app2Service(uint8 serviceID){
     Rte_Cs_TransactionHandleType transaction_handle_stub;
     switch (serviceID){
         case Rte_PduRFuncA_app2:
-            //Impl_uint16 server_response = PduRFuncA_app2(request_info_PduR_app2.para_arr[0].para_uint16, request_info_PduR_app2.para_arr[1].para_uint16);
-            Impl_uint16 server_response = (request_info_PduR_app2.para_arr[0].para_uint16) * (request_info_PduR_app2.para_arr[1].para_uint16);
+            //Impl_uint16 server_response = PduRFuncA_app2(request_info_PduR_app2.para_arr[0].para_uint16,
+                                                            //request_info_PduR_app2.para_arr[1].para_uint16);
+            Impl_uint16 server_response = (request_info_PduR_app2.para_arr[0].para_uint16)
+                                            * (request_info_PduR_app2.para_arr[1].para_uint16);
             ClientOptParaType response = {
                 .para_uint16 = server_response
             };
@@ -50,9 +54,9 @@ void Rte_Invoke_PduR_app2Service(uint8 serviceID){
     return;
 }
 
-
 //SWS_Rte_02528
-//buffer needed for client runnable
+/*-------------------------------------------------------------------------------- */
+/*------------------------- client runnable related code -------------------------*/
 ResponseInfoType response_buffer_PduR_app2[20];
 RingBuffer RB_GetResponse_PduR_app2 = { //for sync rte_call
     response_buffer_PduR_app2,
@@ -189,7 +193,8 @@ Std_ReturnType SchM_Call_PduRFuncA_app1(Impl_uint16 para_1, Impl_uint16 para_2, 
     }
 }
 
-
+/*-------------------------------------------------------------------------------- */
+/*------------------------- runnable entry point ---------------------------------*/
 //#pragma section TASK_T101_SEC
 void BSW_Entity_PduR_app2()
 {
@@ -197,7 +202,8 @@ void BSW_Entity_PduR_app2()
     //as server
     if(get_rteevent_counter(rte_event_t12[OperationInvokedEvent_PduR_app2_t12])){
         PrintText("Server: BSW_Entity_PduR_app2\r\n\0");
-        Rte_Invoke_PduR_app2Service(request_info_PduR_app2.serviceID); //Optimized function for different service(handle pre-process and post-process of server request)
+        //Optimized function for different service(handle pre-process and post-process of server request)
+        Rte_Invoke_PduR_app2Service(request_info_PduR_app2.serviceID); 
     }
 
     //as client

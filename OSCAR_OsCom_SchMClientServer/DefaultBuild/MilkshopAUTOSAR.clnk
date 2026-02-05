@@ -102,6 +102,7 @@
 -input=DefaultBuild\timingprot.obj
 -input=DefaultBuild\ClientServer_PduR_app1.obj
 -input=DefaultBuild\ClientServer_PduR_app2.obj
+-input=DefaultBuild\MainFunction_SchMService.obj
 -debug
 -nocompress
 -NOOPtimize

@@ -130,12 +130,10 @@ TASK(T04)
 {   
     uint32 temp= 0 ;
     for(uint32 i=0; i<10000;i++){
-        temp = temp + 1;
+        ;
     }
     PrintText("hello core0 RTE Task (T04)\r\n\0");
-#if error_handling_case2
-    UnitTest_Error_Handling_case2();
-#endif
+    
     //Check whether to trigger TimingEvents mapped on core0
     core0_period_counter();
 

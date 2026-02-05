@@ -1,8 +1,8 @@
 QualityReport
-2026年1月20日 下午 08:53:56
+2026年2月4日 下午 09:21:58
 
 ------ Start build(MilkshopAUTOSAR, DefaultBuild) ------
-D:\CS+\CC\CC-RH\V2.05.00\Bin\ccrh.exe application\app1.c application\app2.c application\PduR_app1_BSW\ClientServer_PduR_app1.c -Xobj_path=DefaultBuild -Xcpu=g3m -g -g_line -Onothing -Iapplication\PduR_app1_BSW -Iapplication\PduR_app2_BSW -Iapplication\SyncClient_PduR_app1 -Ikernel\ioc_org -Idevice\renesas_modules\peripherals\rscanfd -Idevice\renesas_modules\peripherals\ostm -Idevice\renesas_modules\modules\canfd -IModule\MCAL\EthDrv\inc -IModule\MCAL\EthDrv\Eth_Config -IModule\MCAL\CanDrv\rscanfd -IModule\MCAL\CanDrv\inc -IModule\MCAL\CanDrv\Can_Config -IModule\MCAL\CanDrv\canfd -IModule\BSW\TcpIp\TcpIp_Config -IModule\BSW\TcpIp\inc -IModule\BSW\SoAd\SoAd_Config -IModule\BSW\SoAd\inc -IModule\BSW\lw_PduR\lw_PduR_Config -IModule\BSW\lw_PduR\inc -IModule\BSW\EthIf\inc -IModule\BSW\EthIf\EthIf_Config -IModule\BSW\EcuC\inc -IModule\BSW\EcuC\EcuC_Config -IModule\BSW\COM\inc -IModule\BSW\COM\Com_Config -IModule\BSW\CanIf\inc -IModule\BSW\CanIf\CanIf_Config -Iapplication\InternalComm_Swc2 -Iapplication\InternalComm_Swc1 -Iapplication\TriggerSource_Swc2 -Iapplication\TriggerSource_Swc1 -Iapplication\TriggerSink_Swc2 -Iapplication\TriggerSink_Swc1 -Iapplication\TriggerSink_Bsw1 -Iapplication\InternalComm_Sender_Swc2 -Iapplication\InternalComm_Sender_Swc1 -Iapplication\InternalComm_Receiver_Swc2 -Iapplication\InternalComm_Receiver_Swc1 -Iapplication\Implicit_Sender_Swc3 -Iapplication\Implicit_Sender_Swc2 -Iapplication\Implicit_Sender_Swc1 -Iapplication\Implicit_Receiver_Swc2 -Iapplication\Implicit_Receiver_Swc1 -Iapplication\Explicit_Sender_Swc2 -Iapplication\Explicit_Sender_Swc1 -Iapplication\Explicit_Sender_Bsw1 -Iapplication\Explicit_Receiver_Swc2 -Iapplication\Explicit_Receiver_Swc1 -Iapplication\Explicit_Receiver_Bsw1 -Iapplication\Swc03_InternalTrigger -Iapplication\Swc02_ExternalTriggerSink -Iapplication\Swc01_ExternalTriggerSource -Iapplication\sender_receiver_interface\Case1\Sender_SWC -Iapplication\sender_receiver_interface\Case1\Receiver_SWC -Iapplication\Jack_version\Bsw16_InternalTrigger -Iapplication\Jack_version\Bsw15_ExternalTriggerSink -Iapplication\Jack_version\Bsw14_ExternalTriggerSource -Iapplication\SWC_LifeCycle -IRTE -Iapplication\SWC_Controller_1 -Iapplication\PSWC_Container_1 -Iapplication\bsw_user9_Gearbox_Mode_Display -Iapplication\bsw_user8_Gearbox_Mode_Display -Iapplication\bsw_user7_Gearbox_Mode_Display -Iapplication\bsw_user6_Gearbox_Mode_Display -Iapplication\bsw_user5_Gearbox_Mode_Display -Iapplication\bsw_user4_Gearbox_Mode_Display -Iapplication\bsw_user3_Gearbox_Mode_Display -Iapplication\bsw_user2_Gearbox_Mode_Display -Iapplication\bsw_user10_Gearbox_Mode_Display -Iapplication\Bsw9_client_async -Iapplication\Bsw8_server2_sync -Iapplication\Bsw7_server1_sync -Iapplication\Bsw6_client_sync -Iapplication\Bsw5_Acc_display -Iapplication\Bsw4_Temp_display -Iapplication\Bsw3_controller -Iapplication\Bsw2_Gearbox_Mode_Display -Iapplication\Bsw1_Gearbox_Controller -Iapplication\Bsw16_InternalTrigger -Iapplication\Bsw15_ExternalTriggerSink -Iapplication\Bsw14_ExternalTriggerSource -Iapplication\Bsw13_lifecycle2 -Iapplication\Bsw12_lifecycle1 -Iapplication\Bsw11_server4_async -Iapplication\Bsw10_server3_async -Iapplication\App2Swc_ModeUser -Iapplication\App1Swc_ModeManager -Iapplication\SyncClient_Swc1 -Iapplication\AsyncClient_Swc2 -Iapplication\AsyncClient_Swc1 "-I..\..\..\..\..\..\..\SchM-main\handover\SchM_gen\Unit Test\Lifecycle Case1\application" -Iapplication\server_SWC -Iapplication\client_SWC -Iapplication -Idevice\renesas_modules\modules\lin -Idevice\renesas_modules\modules\uart -Idevice\renesas_modules\peripherals\rlin -Idevice\renesas_modules\peripherals\port -Idevice\renesas_modules\peripherals\intc -Idevice\renesas_modules\peripherals\clkc -Idevice\renesas_modules -Idevice -IOs_Configure\inc -Ikernel -Idevice\renesas_modules\peripherals -I. -D__CSP__ -lang=c99 -use_recipf -c -Xmsg_lang=english
+D:\CS+\CC\CC-RH\V2.05.00\Bin\ccrh.exe application\app1.c -Xobj_path=DefaultBuild -Xcpu=g3m -g -g_line -Onothing -Iapplication\SchMService_for_MainFunction -Iapplication\PduR_app1_BSW -Iapplication\PduR_app2_BSW -Iapplication\SyncClient_PduR_app1 -Ikernel\ioc_org -Idevice\renesas_modules\peripherals\rscanfd -Idevice\renesas_modules\peripherals\ostm -Idevice\renesas_modules\modules\canfd -IModule\MCAL\EthDrv\inc -IModule\MCAL\EthDrv\Eth_Config -IModule\MCAL\CanDrv\rscanfd -IModule\MCAL\CanDrv\inc -IModule\MCAL\CanDrv\Can_Config -IModule\MCAL\CanDrv\canfd -IModule\BSW\TcpIp\TcpIp_Config -IModule\BSW\TcpIp\inc -IModule\BSW\SoAd\SoAd_Config -IModule\BSW\SoAd\inc -IModule\BSW\lw_PduR\lw_PduR_Config -IModule\BSW\lw_PduR\inc -IModule\BSW\EthIf\inc -IModule\BSW\EthIf\EthIf_Config -IModule\BSW\EcuC\inc -IModule\BSW\EcuC\EcuC_Config -IModule\BSW\COM\inc -IModule\BSW\COM\Com_Config -IModule\BSW\CanIf\inc -IModule\BSW\CanIf\CanIf_Config -Iapplication\InternalComm_Swc2 -Iapplication\InternalComm_Swc1 -Iapplication\TriggerSource_Swc2 -Iapplication\TriggerSource_Swc1 -Iapplication\TriggerSink_Swc2 -Iapplication\TriggerSink_Swc1 -Iapplication\TriggerSink_Bsw1 -Iapplication\InternalComm_Sender_Swc2 -Iapplication\InternalComm_Sender_Swc1 -Iapplication\InternalComm_Receiver_Swc2 -Iapplication\InternalComm_Receiver_Swc1 -Iapplication\Implicit_Sender_Swc3 -Iapplication\Implicit_Sender_Swc2 -Iapplication\Implicit_Sender_Swc1 -Iapplication\Implicit_Receiver_Swc2 -Iapplication\Implicit_Receiver_Swc1 -Iapplication\Explicit_Sender_Swc2 -Iapplication\Explicit_Sender_Swc1 -Iapplication\Explicit_Sender_Bsw1 -Iapplication\Explicit_Receiver_Swc2 -Iapplication\Explicit_Receiver_Swc1 -Iapplication\Explicit_Receiver_Bsw1 -Iapplication\Swc03_InternalTrigger -Iapplication\Swc02_ExternalTriggerSink -Iapplication\Swc01_ExternalTriggerSource -Iapplication\sender_receiver_interface\Case1\Sender_SWC -Iapplication\sender_receiver_interface\Case1\Receiver_SWC -Iapplication\Jack_version\Bsw16_InternalTrigger -Iapplication\Jack_version\Bsw15_ExternalTriggerSink -Iapplication\Jack_version\Bsw14_ExternalTriggerSource -Iapplication\SWC_LifeCycle -IRTE -Iapplication\SWC_Controller_1 -Iapplication\PSWC_Container_1 -Iapplication\bsw_user9_Gearbox_Mode_Display -Iapplication\bsw_user8_Gearbox_Mode_Display -Iapplication\bsw_user7_Gearbox_Mode_Display -Iapplication\bsw_user6_Gearbox_Mode_Display -Iapplication\bsw_user5_Gearbox_Mode_Display -Iapplication\bsw_user4_Gearbox_Mode_Display -Iapplication\bsw_user3_Gearbox_Mode_Display -Iapplication\bsw_user2_Gearbox_Mode_Display -Iapplication\bsw_user10_Gearbox_Mode_Display -Iapplication\Bsw9_client_async -Iapplication\Bsw8_server2_sync -Iapplication\Bsw7_server1_sync -Iapplication\Bsw6_client_sync -Iapplication\Bsw5_Acc_display -Iapplication\Bsw4_Temp_display -Iapplication\Bsw3_controller -Iapplication\Bsw2_Gearbox_Mode_Display -Iapplication\Bsw1_Gearbox_Controller -Iapplication\Bsw16_InternalTrigger -Iapplication\Bsw15_ExternalTriggerSink -Iapplication\Bsw14_ExternalTriggerSource -Iapplication\Bsw13_lifecycle2 -Iapplication\Bsw12_lifecycle1 -Iapplication\Bsw11_server4_async -Iapplication\Bsw10_server3_async -Iapplication\App2Swc_ModeUser -Iapplication\App1Swc_ModeManager -Iapplication\SyncClient_Swc1 -Iapplication\AsyncClient_Swc2 -Iapplication\AsyncClient_Swc1 "-I..\..\..\..\..\..\..\SchM-main\handover\SchM_gen\Unit Test\Lifecycle Case1\application" -Iapplication\server_SWC -Iapplication\client_SWC -Iapplication -Idevice\renesas_modules\modules\lin -Idevice\renesas_modules\modules\uart -Idevice\renesas_modules\peripherals\rlin -Idevice\renesas_modules\peripherals\port -Idevice\renesas_modules\peripherals\intc -Idevice\renesas_modules\peripherals\clkc -Idevice\renesas_modules -Idevice -IOs_Configure\inc -Ikernel -Idevice\renesas_modules\peripherals -I. -D__CSP__ -lang=c99 -use_recipf -c -Xmsg_lang=english
 W0511106:The folder "application\SyncClient_PduR_app1" specified by the "-I" option is not found.
 W0511106:The folder "kernel\ioc_org" specified by the "-I" option is not found.
 W0511106:The folder "Module\MCAL\CanDrv\rscanfd" specified by the "-I" option is not found.
@@ -73,44 +73,19 @@ W0511106:The folder "application\AsyncClient_Swc1" specified by the "-I" option 
 W0511106:The folder "..\..\..\..\..\..\..\SchM-main\handover\SchM_gen\Unit Test\Lifecycle Case1\application" specified by the "-I" option is not found.
 W0511106:The folder "application\server_SWC" specified by the "-I" option is not found.
 W0511106:The folder "application\client_SWC" specified by the "-I" option is not found.
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h(39):W0520047:Incompatible redefinition of macro "NULL" (declared at line 4 of "D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h")
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h(51):W0520047:Incompatible redefinition of macro "E_OK" (declared at line 17 of "D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\os.h")
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(18):W0520009:Nested comment is not allowed
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Rte_Type.h(232):W0520047:Incompatible redefinition of macro "N" (declared at line 62)
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(31):W0520301:Typedef name has already been declared (with same type)
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h(39):W0520047:Incompatible redefinition of macro "NULL" (declared at line 4 of "D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h")
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h(51):W0520047:Incompatible redefinition of macro "E_OK" (declared at line 17 of "D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\os.h")
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(18):W0520009:Nested comment is not allowed
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Rte_Type.h(232):W0520047:Incompatible redefinition of macro "N" (declared at line 62)
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(31):W0520301:Typedef name has already been declared (with same type)
 application\app1.c(138):W0520177:Variable "tt" was declared but never referenced
 application\app1.c(40):W0520177:Variable "lock" was declared but never referenced
 application\app1.c(41):W0520177:Variable "lock_bit" was declared but never referenced
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h(39):W0520047:Incompatible redefinition of macro "NULL" (declared at line 4 of "D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h")
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h(51):W0520047:Incompatible redefinition of macro "E_OK" (declared at line 17 of "D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\os.h")
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(18):W0520009:Nested comment is not allowed
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Rte_Type.h(232):W0520047:Incompatible redefinition of macro "N" (declared at line 62)
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(31):W0520301:Typedef name has already been declared (with same type)
-application\app2.c(32):W0520177:Variable "lock" was declared but never referenced
-application\app2.c(33):W0520177:Variable "lock_bit" was declared but never referenced
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Rte_Type.h(232):W0520047:Incompatible redefinition of macro "N" (declared at line 62)
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(4):W0520047:Incompatible redefinition of macro "NULL" (declared at line 39 of "D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h")
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(18):W0520009:Nested comment is not allowed
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\typedefine.h(31):W0520301:Typedef name has already been declared (with same type)
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\kernel\os.h(17):W0520047:Incompatible redefinition of macro "E_OK" (declared at line 51 of "D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\RTE\Std_Types.h")
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(52):W0520223:Function "PrintText" declared implicitly
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(61):W0520223:Function "SetRelAlarm" declared implicitly
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(106):W0520167:Argument of type "uint32 *" is incompatible with parameter of type "uint8 *"
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(108):W0520167:Argument of type "uint32 *" is incompatible with parameter of type "uint8 *"
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(147):W0520223:Function "CancelAlarm" declared implicitly
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(180):W0521072:A declaration cannot have a label
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(187):W0520223:Function "PrintText" declared implicitly
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(177):W0520546:Transfer of control bypasses initialization of:
-            Variable "server_response" (declared at line 180)
-            Variable "response" (declared at line 181)
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(176):W0520177:Variable "transaction_handle_stub" was declared but never referenced
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(199):W0520223:Function "PrintText" declared implicitly
-application\PduR_app1_BSW\ClientServer_PduR_app1.c(211):W0520223:Function "PrintText" declared implicitly
 D:\CS+\CC\CC-RH\V2.05.00\Bin\rlink.exe -subcommand=DefaultBuild\MilkshopAUTOSAR.clnk
 W0561120:Section address is not assigned to "TASK_SysTask_core0.text"
 W0561120:Section address is not assigned to "TASK_SysTask_core1.text"
 Renesas Optimizing Linker Completed
------- Build ended(Error:0, Warning:103)(MilkshopAUTOSAR, DefaultBuild) ------
+------ Build ended(Error:0, Warning:80)(MilkshopAUTOSAR, DefaultBuild) ------
 
 --- CommandFile 1 ---
 DefaultBuild\MilkshopAUTOSAR.clnk :
@@ -218,6 +193,7 @@ DefaultBuild\MilkshopAUTOSAR.clnk :
 -input=DefaultBuild\timingprot.obj
 -input=DefaultBuild\ClientServer_PduR_app1.obj
 -input=DefaultBuild\ClientServer_PduR_app2.obj
+-input=DefaultBuild\MainFunction_SchMService.obj
 -debug
 -nocompress
 -NOOPtimize
@@ -237,8 +213,8 @@ DefaultBuild\MilkshopAUTOSAR.clnk :
 
 
 --- SHA1 hash value of output files ---
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\DefaultBuild\MilkshopAUTOSAR.abs: 978936a8e037e940c1a5c691743c24b1cd0d4e4b
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\DefaultBuild\MilkshopAUTOSAR.mot: 7f1eb8a559e0750daeae83ccda9cac4600583574
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\DefaultBuild\MilkshopAUTOSAR.abs: 96815708f6e44d57e1f9fe418f5e398d5d517f1f
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\DefaultBuild\MilkshopAUTOSAR.mot: 8c84ce6cab741d562c37ff6ac520153f864bb031
 
 
 --- System Information ---
@@ -264,13 +240,13 @@ D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\O
  D:\CS+\CC
 *Memory Usage
  *Private Working Set
-  547 MB
+  479 MB
  *Number of GDI Objects
-  2193
+  2204
  *Number of USER Objects
-  1491
+  1088
  *Opened Files
-  8 editors, 8 files, 152 KB
+  4 editors, 4 files, 126 KB
 
 --- Build Tool Plug-in Information ---
 RH850 Build tool CC-RH Plug-in
@@ -406,7 +382,7 @@ Device Information Common Interface
   DeviceInformation.dll
 
 --- Main Project Information ---
-D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\MilkshopAUTOSAR.mtpj
+D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\MilkshopAUTOSAR.mtpj
 Microcontroller Information
  *R7F701527
   *File Name: Version

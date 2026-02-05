@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (V3.05.00 )             20-Jan-2026 20:53:55
+Renesas Optimizing Linker (V3.05.00 )             04-Feb-2026 21:21:57
 
 *** Options ***
 
@@ -107,6 +107,7 @@ Renesas Optimizing Linker (V3.05.00 )             20-Jan-2026 20:53:55
 -input=DefaultBuild\timingprot.obj
 -input=DefaultBuild\ClientServer_PduR_app1.obj
 -input=DefaultBuild\ClientServer_PduR_app2.obj
+-input=DefaultBuild\MainFunction_SchMService.obj
 -debug
 -nocompress
 -NOOPtimize
@@ -135,107 +136,107 @@ EIINTTBL_PE1
 SYSTEMCALLTBL
                                   00000800  00000863        64   200
 .text
-                                  00008000  00042a7f     3aa80   2
+                                  00008000  00042a91     3aa92   2
 IOC_RESERVED_SEC.text
-                                  00042a80  00042a81         2   2
+                                  00042a92  00042a93         2   2
 USER_SHARED_SEC.text
-                                  00042a82  000474bd      4a3c   2
+                                  00042a94  000474af      4a1c   2
 LOCAL_RAM_PE1.text
-                                  000474be  000474bf         2   2
+                                  000474b0  000474b1         2   2
 LOCAL_RAM_PE2.text
-                                  000474c0  000474c1         2   2
+                                  000474b2  000474b3         2   2
 SELF_AREA.text
-                                  000474c2  000474c3         2   2
+                                  000474b4  000474b5         2   2
 GLOBAL_RAM_A.text
-                                  000474c4  000474c5         2   2
+                                  000474b6  000474b7         2   2
 RETENTION_RAM.text
-                                  000474c6  000474c7         2   2
+                                  000474b8  000474b9         2   2
 OSAPP_A01_SEC.text
-                                  000474c8  000476a3       1dc   2
+                                  000474ba  00047695       1dc   2
 ISR_I001_SEC.text
-                                  000476a4  000476b7        14   2
+                                  00047696  000476a9        14   2
 ISR_I002_SEC.text
-                                  000476b8  000476cb        14   2
+                                  000476aa  000476bd        14   2
 ISR_I003_SEC.text
-                                  000476cc  000476df        14   2
+                                  000476be  000476d1        14   2
 ISR_I004_SEC.text
-                                  000476e0  000476f3        14   2
+                                  000476d2  000476e5        14   2
 TASK_T001_SEC.text
-                                  000476f4  000477a1        ae   2
+                                  000476e6  00047761        7c   2
 TASK_T002_SEC.text
-                                  000477a2  000477d3        32   2
+                                  00047762  0004779f        3e   2
 TASK_T003_SEC.text
-                                  000477d4  00047805        32   2
+                                  000477a0  000477d1        32   2
 OSAPP_A02_SEC.text
-                                  00047806  000479a1       19c   2
+                                  000477d2  0004796d       19c   2
 ISR_I101_SEC.text
-                                  000479a2  000479b5        14   2
+                                  0004796e  00047981        14   2
 ISR_I102_SEC.text
-                                  000479b6  000479c9        14   2
+                                  00047982  00047995        14   2
 ISR_I103_SEC.text
-                                  000479ca  000479dd        14   2
+                                  00047996  000479a9        14   2
 ISR_I104_SEC.text
-                                  000479de  000479f1        14   2
+                                  000479aa  000479bd        14   2
 TASK_T101_SEC.text
-                                  000479f2  00047a23        32   2
+                                  000479be  000479ef        32   2
 TASK_T102_SEC.text
-                                  00047a24  00047a79        56   2
+                                  000479f0  00047a13        24   2
 TASK_T103_SEC.text
-                                  00047a7a  00047aab        32   2
+                                  00047a14  00047a45        32   2
 OSAPP_A03_SEC.text
-                                  00047aac  00047c1d       172   2
+                                  00047a46  00047bb7       172   2
 ISR_I005_SEC.text
-                                  00047c1e  00047c31        14   2
+                                  00047bb8  00047bcb        14   2
 ISR_I006_SEC.text
-                                  00047c32  00047c45        14   2
+                                  00047bcc  00047bdf        14   2
 TASK_T004_SEC.text
-                                  00047c46  00047c8b        46   2
+                                  00047be0  00047c1b        3c   2
 TASK_T005_SEC.text
-                                  00047c8c  00047ca3        18   2
+                                  00047c1c  00047c33        18   2
 TASK_T006_SEC.text
-                                  00047ca4  00047cd5        32   2
+                                  00047c34  00047c65        32   2
 OSAPP_A04_SEC.text
-                                  00047cd6  00047e33       15e   2
+                                  00047c66  00047dc3       15e   2
 ISR_I105_SEC.text
-                                  00047e34  00047e47        14   2
+                                  00047dc4  00047dd7        14   2
 ISR_I106_SEC.text
-                                  00047e48  00047e5b        14   2
+                                  00047dd8  00047deb        14   2
 TASK_T104_SEC.text
-                                  00047e5c  00047ea1        46   2
+                                  00047dec  00047e27        3c   2
 TASK_T105_SEC.text
-                                  00047ea2  00047eb9        18   2
+                                  00047e28  00047e3f        18   2
 TASK_T106_SEC.text
-                                  00047eba  00047ed1        18   2
+                                  00047e40  00047e57        18   2
 GLOBAL_RAM_B.text
-                                  00047ed2  00047ed3         2   2
+                                  00047e58  00047e59         2   2
 RESET_PE2
                                   00800000  008001f7       1f8   200
 EIINTTBL_PE2
                                   00800200  008009ff       800   200
 .const
-                                  00800a00  0080203b      163c   4
+                                  00800a00  0080204f      1650   4
 IOC_RESERVED_SEC.const
-                                  0080203c  0080203f         4   4
+                                  00802050  00802053         4   4
 USER_SHARED_SEC.const
-                                  00802040  008023a2       363   4
+                                  00802054  008023b6       363   4
 LOCAL_RAM_PE1.const
-                                  008023a4  008023a7         4   4
+                                  008023b8  008023bb         4   4
 LOCAL_RAM_PE2.const
-                                  008023a8  008023ab         4   4
+                                  008023bc  008023bf         4   4
 SELF_AREA.const
-                                  008023ac  008023af         4   4
+                                  008023c0  008023c3         4   4
 OSAPP_A01_SEC.const
-                                  008023b0  008025ef       240   4
+                                  008023c4  00802603       240   4
 ISR_I001_SEC.const
-                                  008025f0  0080260b        1c   4
+                                  00802604  0080261f        1c   4
 ISR_I002_SEC.const
-                                  0080260c  00802627        1c   4
+                                  00802620  0080263b        1c   4
 ISR_I003_SEC.const
-                                  00802628  00802643        1c   4
+                                  0080263c  00802657        1c   4
 ISR_I004_SEC.const
-                                  00802644  0080265f        1c   4
+                                  00802658  00802673        1c   4
 TASK_T001_SEC.const
-                                  00802660  00802683        24   4
+                                  00802674  00802683        10   4
 TASK_T002_SEC.const
                                   00802684  00802693        10   4
 TASK_T003_SEC.const
@@ -253,121 +254,121 @@ ISR_I104_SEC.const
 TASK_T101_SEC.const
                                   00802924  00802937        14   4
 TASK_T102_SEC.const
-                                  00802938  0080295b        24   4
+                                  00802938  0080294b        14   4
 TASK_T103_SEC.const
-                                  0080295c  0080296f        14   4
+                                  0080294c  0080295f        14   4
 OSAPP_A03_SEC.const
-                                  00802970  00802b77       208   4
+                                  00802960  00802b67       208   4
 ISR_I005_SEC.const
-                                  00802b78  00802b93        1c   4
+                                  00802b68  00802b83        1c   4
 ISR_I006_SEC.const
-                                  00802b94  00802baf        1c   4
+                                  00802b84  00802b9f        1c   4
 TASK_T004_SEC.const
-                                  00802bb0  00802bd3        24   4
+                                  00802ba0  00802bc3        24   4
 TASK_T005_SEC.const
-                                  00802bd4  00802be7        14   4
+                                  00802bc4  00802bd7        14   4
 TASK_T006_SEC.const
-                                  00802be8  00802bfb        14   4
+                                  00802bd8  00802beb        14   4
 OSAPP_A04_SEC.const
-                                  00802bfc  00802de3       1e8   4
+                                  00802bec  00802dd3       1e8   4
 ISR_I105_SEC.const
-                                  00802de4  00802dff        1c   4
+                                  00802dd4  00802def        1c   4
 ISR_I106_SEC.const
-                                  00802e00  00802e1b        1c   4
+                                  00802df0  00802e0b        1c   4
 TASK_T104_SEC.const
-                                  00802e1c  00802e3f        24   4
+                                  00802e0c  00802e2f        24   4
 TASK_T105_SEC.const
-                                  00802e40  00802e53        14   4
+                                  00802e30  00802e43        14   4
 TASK_T106_SEC.const
-                                  00802e54  00802e67        14   4
+                                  00802e44  00802e57        14   4
 TASK_SysTask_core0.const
-                                  00802e68  00802e6b         4   4
+                                  00802e58  00802e5b         4   4
 TASK_SysTask_core1.const
-                                  00802e6c  00802e6f         4   4
+                                  00802e5c  00802e5f         4   4
 GLOBAL_RAM_A.const
-                                  00802e70  00802e73         4   4
+                                  00802e60  00802e63         4   4
 RETENTION_RAM.const
-                                  00802e74  00802e77         4   4
+                                  00802e64  00802e67         4   4
 GLOBAL_RAM_B.const
-                                  00802e78  00802e7b         4   4
+                                  00802e68  00802e6b         4   4
 .data
-                                  00802e7c  00807063      41e8   4
+                                  00802e6c  00807053      41e8   4
 IOC_RESERVED_SEC.data
-                                  00807064  00807067         4   4
+                                  00807054  00807057         4   4
 USER_SHARED_SEC.data
-                                  00807068  008085b3      154c   4
+                                  00807058  008085bf      1568   4
 LOCAL_RAM_PE1.data
-                                  008085b4  008085bb         8   4
+                                  008085c0  008085c7         8   4
 LOCAL_RAM_PE2.data
-                                  008085bc  0080861f        64   4
+                                  008085c8  0080862b        64   4
 SELF_AREA.data
-                                  00808620  00808623         4   4
+                                  0080862c  0080862f         4   4
 OSAPP_A01_SEC.data
-                                  00808624  0080862f         c   4
+                                  00808630  0080863b         c   4
 ISR_I001_SEC.data
-                                  00808630  00808633         4   4
-ISR_I002_SEC.data
-                                  00808634  0080863b         8   4
-ISR_I003_SEC.data
                                   0080863c  0080863f         4   4
+ISR_I002_SEC.data
+                                  00808640  00808647         8   4
+ISR_I003_SEC.data
+                                  00808648  0080864b         4   4
 ISR_I004_SEC.data
-                                  00808640  00808643         4   4
+                                  0080864c  0080864f         4   4
 TASK_T001_SEC.data
-                                  00808644  0080864b         8   4
+                                  00808650  00808657         8   4
 TASK_T002_SEC.data
-                                  0080864c  00808653         8   4
-TASK_T003_SEC.data
-                                  00808654  00808657         4   4
-OSAPP_A02_SEC.data
                                   00808658  0080865f         8   4
-ISR_I101_SEC.data
+TASK_T003_SEC.data
                                   00808660  00808663         4   4
-ISR_I102_SEC.data
-                                  00808664  00808667         4   4
-ISR_I103_SEC.data
-                                  00808668  0080866b         4   4
-ISR_I104_SEC.data
+OSAPP_A02_SEC.data
+                                  00808664  0080866b         8   4
+ISR_I101_SEC.data
                                   0080866c  0080866f         4   4
-TASK_T101_SEC.data
+ISR_I102_SEC.data
                                   00808670  00808673         4   4
-TASK_T102_SEC.data
+ISR_I103_SEC.data
                                   00808674  00808677         4   4
-TASK_T103_SEC.data
+ISR_I104_SEC.data
                                   00808678  0080867b         4   4
+TASK_T101_SEC.data
+                                  0080867c  0080867f         4   4
+TASK_T102_SEC.data
+                                  00808680  00808683         4   4
+TASK_T103_SEC.data
+                                  00808684  00808687         4   4
 OSAPP_A03_SEC.data
-                                  0080867c  00808687         c   4
+                                  00808688  00808693         c   4
 ISR_I005_SEC.data
-                                  00808688  0080868b         4   4
-ISR_I006_SEC.data
-                                  0080868c  00808693         8   4
-TASK_T004_SEC.data
                                   00808694  00808697         4   4
+ISR_I006_SEC.data
+                                  00808698  0080869f         8   4
+TASK_T004_SEC.data
+                                  008086a0  008086a3         4   4
 TASK_T005_SEC.data
-                                  00808698  0080869b         4   4
+                                  008086a4  008086a7         4   4
 TASK_T006_SEC.data
-                                  0080869c  0080869f         4   4
-OSAPP_A04_SEC.data
-                                  008086a0  008086a7         8   4
-ISR_I105_SEC.data
                                   008086a8  008086ab         4   4
-ISR_I106_SEC.data
-                                  008086ac  008086af         4   4
-TASK_T104_SEC.data
-                                  008086b0  008086b3         4   4
-TASK_T105_SEC.data
+OSAPP_A04_SEC.data
+                                  008086ac  008086b3         8   4
+ISR_I105_SEC.data
                                   008086b4  008086b7         4   4
-TASK_T106_SEC.data
+ISR_I106_SEC.data
                                   008086b8  008086bb         4   4
-TASK_SysTask_core0.data
+TASK_T104_SEC.data
                                   008086bc  008086bf         4   4
-TASK_SysTask_core1.data
+TASK_T105_SEC.data
                                   008086c0  008086c3         4   4
-GLOBAL_RAM_A.data
+TASK_T106_SEC.data
                                   008086c4  008086c7         4   4
-RETENTION_RAM.data
+TASK_SysTask_core0.data
                                   008086c8  008086cb         4   4
-GLOBAL_RAM_B.data
+TASK_SysTask_core1.data
                                   008086cc  008086cf         4   4
+GLOBAL_RAM_A.data
+                                  008086d0  008086d3         4   4
+RETENTION_RAM.data
+                                  008086d4  008086d7         4   4
+GLOBAL_RAM_B.data
+                                  008086d8  008086db         4   4
 LOCAL_RAM_PE2.bss
                                   fe9e0000  fe9e2e27      2e28   4
 LOCAL_RAM_PE2.data.R
@@ -527,12 +528,12 @@ RETENTION_RAM.data.R
 USER_SHARED_SEC.bss
                                   feff8000  feff849f       4a0   4
 USER_SHARED_SEC.data.R
-                                  feff84a0  feff99eb      154c   4
+                                  feff84a0  feff9a07      1568   4
 GLOBAL_RAM_B.bss
-                                  feff99ec  feff99ef         4   4
+                                  feff9a08  feff9a0b         4   4
 GLOBAL_RAM_B.data.R
-                                  feff99f0  feff99f3         4   4
+                                  feff9a0c  feff9a0f         4   4
 TASK_SysTask_core0.text
-                                  feff99f4  feff99f5         2   2
+                                  feff9a10  feff9a11         2   2
 TASK_SysTask_core1.text
-                                  feff99f6  feff99f7         2   2
+                                  feff9a12  feff9a13         2   2

@@ -119,7 +119,7 @@ typedef union{
 }ClientOptParaType; //"server response" or "server operation parameter" containing all the possible data types
 
 typedef struct{
-    ClientOptParaType para_arr[2];//para_arr[MAX]. MAX is the maximum number of parameters in a Rte_call
+    ClientOptParaType para_arr[2]; //para_arr[MAX]. MAX is the maximum number of parameters in a Rte_call
     uint8 length; //the number of parameters
     uint8 serviceID;
     Rte_Cs_TransactionHandleType transaction_handle;

@@ -6,7 +6,6 @@
 */
 #include "event_Cfg.h"
 #include "Rte_Event_Cfg.h"
-#include "Swc.h"
 
 #pragma section USER_SHARED_SEC
 Rte_Cs_metaData rte_cs_metaData_arr[2] = {

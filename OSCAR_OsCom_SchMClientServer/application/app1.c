@@ -181,30 +181,17 @@ TASK(T01)
     }
     PrintText("hello t1\r\n\0");
 
-    //test: 2 way
-    //1. Invoke Client runnable to invoke SchM_Call_PduRFuncA_app2()
-    //2. Directly invoke SchM_Call_PduRFuncA_app2() in the task body
+    
+    //Note: For sync c/s comm., PduR_app1 cannot act as client and server at the same time.(blocked task cannot provide server service)
+    //test: trigger RTE event of Client runnable to invoke SchM_Call_PduRFuncA_app2()
     if(test_flag == 0){
-        // trigger_rteevent(rte_event_t01[InitEvent_PduR_app1_t01]); //way 1
-        Impl_uint16 response;
-        Std_ReturnType rte_error = SchM_Call_PduRFuncA_app2(22, 3, &response); //way 2
-        if(response == 66)
-            PrintText("response = 66\r\n\0");
+        // SchM_StartTiming(); //only 1 time needed. To activate RTE Task periodically to handle timing events.
+        trigger_rteevent(rte_event_t01[InitEvent_PduR_app1_t01]);
+        test_flag = 1;
     }
 
     //check task event arrays
     internal_OsTaskBody_RteEventArray_Check(rte_event_t01, sizeof(rte_event_t01)/sizeof(rte_event_t01[0]));
-
-    //test
-    if(test_flag == 0){
-        test_flag = 1;
-        test_flag_app2 = 1;
-        TaskStateType get_task_state;
-        GetTaskState(T12, &get_task_state);
-        if (get_task_state == SUSPENDED) {
-            ActivateTask(T12);
-        }
-    }
 
     TerminateTask();
 }
@@ -218,6 +205,9 @@ TASK(T02)
         ;
     }
     PrintText("hello t2\r\n\0");
+
+    //check task event arrays
+    internal_OsTaskBody_RteEventArray_Check(rte_event_t02, sizeof(rte_event_t02)/sizeof(rte_event_t02[0]));
 
     TerminateTask();
 }

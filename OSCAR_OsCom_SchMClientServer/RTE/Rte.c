@@ -93,10 +93,8 @@ void SchM_Init(const SchM_ConfigType* ConfigPtr) {
 }
 
 void SchM_StartTiming(void) {
-    SetRelAlarm(alarm1,60000,60000); //activate backgroud Task(low priority task) periodically(60000ms)
-    SetRelAlarm(Countalarm1,9999,10000); //activate core0 RTE Task periodically. First activation is at (GCD-1)ms to assure RTE Task runs before timing events
-    SetRelAlarm(Countalarm3,9999,10000); //activate core1 RTE Task periodically
-    // SetRelAlarm(alarm3,20000,20000); //activate the OS task containing the TimingEvent periodically.
+    SetRelAlarm(Countalarm1,4999,5000); //activate core0 RTE Task(T04) periodically. First activation is at (GCD-1)ms to assure RTE Task runs before timing events
+    // SetRelAlarm(Countalarm3,4999,5000); //activate core1 RTE Task(T14) periodically
 }
 
 void SchM_Deinit(void) {

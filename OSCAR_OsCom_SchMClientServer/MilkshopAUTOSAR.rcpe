@@ -49,6 +49,11 @@
           <Path>application\PduR_app1_BSW\ClientServer_PduR_app1.h</Path>
           <Path>application\PduR_app1_BSW\ClientServer_PduR_app1_Type.h</Path>
         </Category>
+        <Category Name="SchMService_for_MainFunction">
+          <Path>application\SchMService_for_MainFunction\MainFunction_SchMService.c</Path>
+          <Path>application\SchMService_for_MainFunction\MainFunction_SchMService.h</Path>
+          <Path>application\SchMService_for_MainFunction\MainFunction_SchMService_Type.h</Path>
+        </Category>
       </Category>
       <Category Name="Module">
         <Category Name="BSW">
@@ -488,8 +493,10 @@
           <Path>DefaultBuild\timingprot.obj</Path>
           <Path>DefaultBuild\ClientServer_PduR_app1.obj</Path>
           <Path>DefaultBuild\ClientServer_PduR_app2.obj</Path>
+          <Path>DefaultBuild\MainFunction_SchMService.obj</Path>
         </LinkOrder>
         <CommonOptions>
+          <IncludePathForC>application\SchMService_for_MainFunction</IncludePathForC>
           <IncludePathForC>application\PduR_app1_BSW</IncludePathForC>
           <IncludePathForC>application\PduR_app2_BSW</IncludePathForC>
           <IncludePathForC>application\SyncClient_PduR_app1</IncludePathForC>
@@ -608,6 +615,7 @@
           <Option>-g</Option>
           <Option>-g_line</Option>
           <Option>-Onothing</Option>
+          <Option>-Iapplication\SchMService_for_MainFunction</Option>
           <Option>-Iapplication\PduR_app1_BSW</Option>
           <Option>-Iapplication\PduR_app2_BSW</Option>
           <Option>-Iapplication\SyncClient_PduR_app1</Option>
@@ -746,7 +754,7 @@
         </LinkOptions>
         <IOHeaderGenerationOptions>
           <Option>-df=D:\CS+\CC\Device\RH850\Devicefile\DR7F701527.DVF</Option>
-          <Option>"-o=D:\OneDrive - gs.ncku.edu.tw\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\iodefine.h"</Option>
+          <Option>-o=D:\OneDrive\oneDrive_Code\AUTOSAR\RTE\Os_Com_SchMClientServer\OSCAR_OsCom_SchMClientServer\iodefine.h</Option>
           <Option>-def=off</Option>
           <Option>-f</Option>
           <UpdateIOMode>None</UpdateIOMode>

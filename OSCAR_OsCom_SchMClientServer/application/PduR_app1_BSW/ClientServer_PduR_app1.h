@@ -9,6 +9,7 @@ extern "C" {
 
 #include "ClientServer_PduR_app1_Type.h"
 #include "Rte_Cs_Data_Management.h"
+//#include "PduR.h" //provide the PduRFuncA_app1(...), PduRFuncB_app1(...), ...
 
 //buffer needed for client runnable
 extern RingBuffer RB_GetResponse_PduR_app1;

@@ -17,7 +17,8 @@
 // #pragma section OSAPP_A01_SEC
 #pragma section USER_SHARED_SEC
 //SWS_Rte_02528
-//buffer needed for client runnable
+/*-------------------------------------------------------------------------------- */
+/*------------------------- client runnable related code -------------------------*/
 ResponseInfoType response_buffer_PduR_app1[20];
 RingBuffer RB_GetResponse_PduR_app1 = { //for sync rte_call
     response_buffer_PduR_app1,
@@ -61,7 +62,7 @@ Std_ReturnType SchM_Call_PduRFuncA_app2(Impl_uint16 para_1, Impl_uint16 para_2, 
         SetRelAlarm(alarm3, 50, 0); //check timeout
 
         TickType startTick;
-        GetCounterValue(counter3,&startTick);
+        // GetCounterValue(counter3,&startTick);
         Rte_TimeoutInfoType timeout_info = {
             .counter = counter3,
             .startTick = startTick,
@@ -154,7 +155,8 @@ Std_ReturnType SchM_Call_PduRFuncA_app2(Impl_uint16 para_1, Impl_uint16 para_2, 
     }
 }
 
-//buffer needed for server runnable
+/*-------------------------------------------------------------------------------- */
+/*------------------------- server runnable related code -------------------------*/
 RequestInfoType request_buffer_PduR_app1[20];
 RingBuffer RB_request_PduR_app1 = {
     request_buffer_PduR_app1,
@@ -176,8 +178,10 @@ void Rte_Invoke_PduR_app1Service(uint8 serviceID){
     Rte_Cs_TransactionHandleType transaction_handle_stub;
     switch (serviceID){
         case Rte_PduRFuncA_app1:
-            //Impl_uint16 server_response = PduRFuncA_app1(request_info_PduR_app1.para_arr[0].para_uint16, request_info_PduR_app1.para_arr[1].para_uint16);
-            Impl_uint16 server_response = (request_info_PduR_app1.para_arr[0].para_uint16) * (request_info_PduR_app1.para_arr[1].para_uint16);
+            //Impl_uint16 server_response = PduRFuncA_app1(request_info_PduR_app1.para_arr[0].para_uint16, 
+                                                            //request_info_PduR_app1.para_arr[1].para_uint16);
+            Impl_uint16 server_response = (request_info_PduR_app1.para_arr[0].para_uint16) *
+                                             (request_info_PduR_app1.para_arr[1].para_uint16);
             ClientOptParaType response = {
                 .para_uint16 = server_response
             };
@@ -190,7 +194,8 @@ void Rte_Invoke_PduR_app1Service(uint8 serviceID){
     return;
 }
 
-
+/*-------------------------------------------------------------------------------- */
+/*------------------------- runnable entry point ---------------------------------*/
 //#pragma section TASK_T001_SEC
 void BSW_Entity_PduR_app1(){
     //for developer to design the implementation

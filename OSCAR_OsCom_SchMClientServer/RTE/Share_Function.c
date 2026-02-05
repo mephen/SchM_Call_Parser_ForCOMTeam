@@ -376,8 +376,79 @@ ResponseInfoType ioc_client_side(Event *rte_event){
     return server_response;
 }
 
+//test start//
+TimingEventInfo EV_timing_test= {
+    .event_ptr = &TimingEvent_test,
+    .func_ptr = NULL,
+    .task = T02,
+    .period_multiple = 2
+};
 #define TimingEventCore0_ArraySize 1
-TimingEventInfo *TimingEventCore0[TimingEventCore0_ArraySize] = {NULL};
+TimingEventInfo *TimingEventCore0[TimingEventCore0_ArraySize] = {&EV_timing_test};
+//test end//
+
+// TimingEventInfo EV_timing_1= {
+//     .event_ptr = &TimingEvent_1,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_2= {
+//     .event_ptr = &TimingEvent_2,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_3= {
+//     .event_ptr = &TimingEvent_3,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_4= {
+//     .event_ptr = &TimingEvent_4,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_5= {
+//     .event_ptr = &TimingEvent_5,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_6= {
+//     .event_ptr = &TimingEvent_6,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_7= {
+//     .event_ptr = &TimingEvent_7,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_8= {
+//     .event_ptr = &TimingEvent_8,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_9= {
+//     .event_ptr = &TimingEvent_9,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// TimingEventInfo EV_timing_10= {
+//     .event_ptr = &TimingEvent_10,
+//     .func_ptr = NULL,
+//     .task = T02,
+//     .period_multiple = 2
+// };
+// #define TimingEventCore0_ArraySize 10
+// TimingEventInfo *TimingEventCore0[TimingEventCore0_ArraySize] = {&EV_timing_1, &EV_timing_2, &EV_timing_3, &EV_timing_4, &EV_timing_5, &EV_timing_6, &EV_timing_7, &EV_timing_8, &EV_timing_9, &EV_timing_10};
 // core0 period counter(gcd)
 void core0_period_counter(){
     TaskStateType get_task_state;

@@ -113,7 +113,7 @@ TASK(T14)
 {
     uint32 temp= 0 ;
     for(uint32 i=0; i<40000;i++){
-        temp = temp + 1;
+        ;
     }
     PrintText("hello core1 RTE Task (T14)\r\n\0");
 
